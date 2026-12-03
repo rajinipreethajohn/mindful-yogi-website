@@ -12,7 +12,7 @@ export default function HomePage() {
       <main id="home">
         <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-14 pt-8 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:px-10 lg:py-20">
           <div>
-            <p className="text-base font-medium leading-7 text-[#6b4b36] sm:text-lg">
+            <p className="text-base font-normal leading-7 text-[#7b5d49] sm:text-lg">
               Yoga, breath and mindful living with Preetha
             </p>
             <h1 className="mt-5 font-serif text-5xl leading-tight sm:text-6xl lg:text-7xl">
@@ -27,9 +27,6 @@ export default function HomePage() {
             <div className="cta-group mt-7">
               <a href="#workshop" className="cta-button cta-primary">
                 January workshop
-              </a>
-              <a href="#about" className="cta-button cta-secondary">
-                Meet Preetha
               </a>
             </div>
           </div>
@@ -46,29 +43,34 @@ export default function HomePage() {
           id="about"
           className="mx-auto max-w-6xl scroll-mt-6 border-t border-[#d8c7b6] px-5 py-14 sm:px-8 lg:px-10 lg:py-20"
         >
-          <p className="text-lg font-semibold leading-7 text-[#6b4b36]">
+          <p className="text-lg font-normal leading-7 text-[#7b5d49]">
             Meet Preetha
           </p>
           <h2 className="mt-4 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl">
             Rooted in India. Shaped by many cultures.
           </h2>
-          <div className="mt-5 max-w-3xl space-y-4 text-lg leading-8 text-[#56473d]">
+          <div className="mt-5 max-w-2xl space-y-6 text-lg leading-8 text-[#56473d]">
             <p>
-              I’m Rajini Preetha JOHN — half Kannadiga, half Malayali, raised in
+              I'm Rajini Preetha John — half Kannadiga, half Malayali, raised in
               India and now living in Malaysia. After many years in China and
-              building a family across cultures, I bring a personal, thoughtful
-              perspective to yoga.
+              building a family with my German husband, I bring a personal,
+              cross-cultural perspective to yoga.
             </p>
             <p>
-              I’m also a data scientist and machine learning engineer. Through
-              Mindful Yogi, I share my interest in movement, breath, philosophy
-              and reflection — grounded in yoga’s Indian roots and connected to
-              everyday life.
+              I’ve completed my 200-hour Yoga Teacher Training with Bodhi School
+              of Yoga, India. I also work as a data scientist and machine
+              learning engineer. In a life spent largely in front of screens,
+              yoga, breath and stillness give me space to pause and reconnect
+              with myself. Having found that space in my own life, I’d love to
+              share what I’ve learned and help others find a little of it in
+              theirs.
             </p>
             <p>
-              The builder in me also created KL City Guide to help fellow expats
-              navigate life in Kuala Lumpur. It’s another way I enjoy sharing
-              what I’ve learned and making everyday life a little easier.
+              Having made a home across different countries, I know how much it
+              helps to find your bearings somewhere new. That experience,
+              together with my love of creating practical digital tools, led me
+              to create KL City Guide—a resource for fellow expats finding their
+              way around Kuala Lumpur.
             </p>
             <a
               href="https://klcityguide.it.com/"
@@ -77,17 +79,17 @@ export default function HomePage() {
               Visit KL City Guide <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <details className="mt-6 max-w-3xl border-y border-[#d8c7b6] py-4 text-[#56473d]">
-            <summary className="cursor-pointer py-2 text-lg font-medium">
+          <details className="mt-6 max-w-2xl border-y border-[#d8c7b6] py-4 text-[#56473d]">
+            <summary className="cursor-pointer py-2 text-lg font-normal">
               A little more about my journey
             </summary>
             <div className="mt-4 space-y-4 text-base leading-8">
               <p>
-                I grew up hearing Kannada, Malayalam, Hindi and other South
-                Indian languages, with Sanskrit woven through vocabulary,
-                philosophy and everyday expression. Many yogic and Vedantic
-                words have always felt familiar — ideas I could feel my way into
-                through language itself.
+                I grew up with Kannada, Malayalam and Hindi around me, and
+                Sanskrit woven through vocabulary, philosophy and everyday
+                expression. Many yogic and Vedantic words have always felt
+                familiar — ideas I could feel my way into through language
+                itself. Later, German joined the mix.
               </p>
               <p>
                 Life later took me far beyond India. I spent many years in
@@ -96,9 +98,14 @@ export default function HomePage() {
                 understand identity, tradition and everyday life.
               </p>
               <p>
-                What draws me deeply to yoga is the philosophy behind the
-                practice: its language, its roots, and how its ideas can become
-                understandable and relevant beyond textbooks or the yoga mat.
+                What draws me most to yoga is the philosophy behind the
+                practice: its language, its roots, and how its ideas become
+                meaningful beyond textbooks or the mat. My scientific background
+                encourages me to question and explore, while my spiritual side
+                leaves room for wonder, meaning and a sense of the divine. Both
+                shape how I approach yoga—with curiosity, reverence and a
+                willingness to keep learning. Through Mindful Yogi, I hope to
+                share that spirit of exploration with you.
               </p>
             </div>
           </details>
@@ -156,7 +163,7 @@ export default function HomePage() {
           id="contact"
           className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14 sm:px-8 lg:px-10 lg:py-20"
         >
-          <p className="text-lg font-semibold leading-7 text-[#6b4b36]">
+          <p className="text-lg font-normal leading-7 text-[#7b5d49]">
             Join Breathe &amp; Rest
           </p>
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
