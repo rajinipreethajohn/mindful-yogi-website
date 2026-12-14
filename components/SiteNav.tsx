@@ -2,6 +2,10 @@ import Link from "next/link";
 
 const navItems = [
   { label: "About", href: "/#about" },
+  { label: "Philosophy", href: "/philosophy" },
+  { label: "Practice", href: "/practice" },
+  { label: "Breath & Meditation", href: "/breath-and-meditation" },
+  { label: "Work With Me", href: "/programmes" },
   { label: "Workshop", href: "/#workshop" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -41,7 +45,6 @@ export default function SiteNav({
               );
             })}
           </div>
-
         </div>
       </nav>
     </header>
