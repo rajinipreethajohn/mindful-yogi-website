@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import styles from "./home.module.css";
 
@@ -109,6 +110,19 @@ export default function HomePage() {
               </p>
             </div>
           </details>
+          <Link
+            href="/#workshop"
+            className="mt-8 block max-w-md shadow-sm ring-1 ring-[#d8c7b6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7b5d49]"
+          >
+            <Image
+              src="/jan-2027-workshop.png"
+              alt="Breathe & Rest workshop flyer. View registration details."
+              width={800}
+              height={874}
+              sizes="(max-width: 30.5rem) calc(100vw - 2.5rem), 28rem"
+              className="h-auto w-full"
+            />
+          </Link>
         </section>
         <section
           id="workshop"
