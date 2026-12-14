@@ -8,35 +8,47 @@ import styles from "../home.module.css";
 export const metadata: Metadata = {
   title: "Philosophy | Mindful Yogi",
   description:
-    "A structured yoga philosophy learning library with future lessons from Preetha.",
+    "Explore yoga philosophy with Preetha through video lessons, Sanskrit terms, and questions for everyday reflection.",
 };
 
-const lessons = [
-  "What Is Yoga, Really?",
-  "Yoga Beyond Asana",
-  "Who Was Patanjali?",
-  "The Eight Limbs of Yoga",
-  "Yama — How We Relate to the World",
-  "Niyama — How We Relate to Ourselves",
-  "Asana — Why the Body Matters",
-  "Pranayama — More Than Breathing",
-  "Pratyahara — Turning the Senses Inward",
-  "Dharana, Dhyana and Samadhi",
-  "Karma and Dharma",
-  "Vairagya — Detachment Without Indifference",
-  "Aham, Atman and the Nature of Self",
-  "Maya — What Does “Illusion” Mean?",
-  "Yoga in Everyday Life",
+type Lesson = {
+  title: string;
+  videoId?: string;
+  duration?: string;
+  summary?: string;
+  sanskrit?: string;
+  reflection?: string;
+};
+
+const lessons: Lesson[] = [
+  {
+    title: "What Is Yoga, Really?",
+    videoId: "FgWXeB0_Rxk",
+    duration: "9:49",
+    summary:
+      "An exploration of the true meaning of yoga, beyond physical postures and into everyday life.",
+    sanskrit: "योग — Yoga",
+    reflection: "Can I practise yoga even when I am not on my yoga mat?",
+  },
+  { title: "Yama — How We Relate to the World" },
+  { title: "Niyama — How We Relate to Ourselves" },
+  { title: "Asana — Why the Body Matters" },
+  { title: "Pranayama — More Than Breathing" },
+  { title: "Pratyahara — Turning the Senses Inward" },
+  { title: "Dharana, Dhyana and Samadhi" },
+  { title: "Who Was Patanjali?" },
+  { title: "The Eight Limbs of Yoga" },
+  { title: "Yoga Beyond Asana" },
+  { title: "Karma and Dharma" },
+  { title: "Vairagya — Detachment Without Indifference" },
+  { title: "Aham, Atman and the Nature of Self" },
+  { title: "Maya — What Does “Illusion” Mean?" },
+  { title: "Yoga in Everyday Life" },
 ];
 
-const lessonFields = [
-  "YouTube embed",
-  "Short written summary",
-  "Sanskrit term",
-  "Transliteration",
-  "Word/root breakdown",
-  "Reflection question",
-];
+const publishedLessons = lessons
+  .map((lesson, index) => ({ ...lesson, number: index + 1 }))
+  .filter((lesson) => lesson.videoId);
 
 function SectionLabel({ children }: { children: string }) {
   return (
@@ -59,7 +71,7 @@ export default function PhilosophyPage() {
               alt=""
               width={400}
               height={400}
-              priority
+              preload
               aria-hidden="true"
               className="pointer-events-none absolute -left-4 -top-14 h-auto w-36 opacity-80 sm:-left-6 sm:w-44 lg:-top-28 lg:w-48"
             />
@@ -70,9 +82,8 @@ export default function PhilosophyPage() {
               Philosophy as a living <em className="italic">library.</em>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#574739]">
-              A future home for Preetha’s video lessons on yoga philosophy,
-              Sanskrit terms, and yogic ideas explained with clarity, cultural
-              familiarity, and everyday relevance.
+              Explore yoga philosophy with Preetha through video lessons that
+              connect Sanskrit terms and yogic ideas to everyday life.
             </p>
           </div>
 
@@ -87,14 +98,14 @@ export default function PhilosophyPage() {
             />
             <div className="absolute inset-x-0 bottom-0 px-8 pb-10 text-[#5b4d43] sm:px-12 sm:pb-14 lg:px-10">
               <p className="text-[10px] font-medium uppercase text-[#7b5d49]">
-                Planned lesson format
+                Inside each lesson
               </p>
               <p className="mt-4 max-w-sm font-serif text-3xl leading-snug text-[#2d241d] sm:text-4xl">
                 Term, meaning, <em>reflection.</em>
               </p>
               <p className="mt-5 max-w-sm text-sm leading-6">
-                Each lesson will hold a video, a concise summary, language
-                notes, and one question to carry into life.
+                Watch the video, read the summary and Sanskrit notes, and take
+                one question into your day.
               </p>
             </div>
           </aside>
@@ -114,39 +125,74 @@ export default function PhilosophyPage() {
                 A sequence for learning yoga beyond asana.
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-[#574739]">
-                These placeholder cards mark the planned teaching path. They are
-                intentionally structured like a learning library rather than a
-                simple video grid.
+                Start with the first lesson and reflect on how yoga can show up
+                in the moments you spend away from the mat.
               </p>
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {lessons.map((lesson, index) => (
+          <div className="grid max-w-4xl gap-5 md:grid-cols-2">
+            {publishedLessons.map((lesson) => (
               <article
-                key={lesson}
-                className="flex min-h-[25rem] flex-col border border-[#d9d0bf] bg-[#fcf9f1] p-6 sm:p-7"
+                key={lesson.title}
+                className="flex min-w-0 flex-col border border-[#d9d0bf] bg-[#fcf9f1] p-6 only:max-w-xl sm:p-7 md:only:col-span-2"
               >
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <p className="text-xs font-medium uppercase text-[#7d5a49]">
-                    Lesson {String(index + 1).padStart(2, "0")}
+                    Lesson {String(lesson.number).padStart(2, "0")}
                   </p>
+
                   <YogicMark
                     symbol="mandala"
                     className="h-8 w-8 shrink-0 text-[#a58e73]/70"
                   />
                 </div>
+
                 <h3 className="font-serif text-2xl leading-tight text-[#261d19]">
-                  {lesson}
+                  {lesson.title}
                 </h3>
-                <div className="mt-6 aspect-video border border-dashed border-[#cdbda9] bg-[#f5efe2]" />
-                <ul className="mt-6 grid gap-2 text-sm leading-6 text-[#55473e]">
-                  {lessonFields.map((field) => (
-                    <li key={field} className="border-t border-[#e1d9cc] pt-2">
-                      {field}
-                    </li>
-                  ))}
-                </ul>
+
+                <iframe
+                  className="mt-6 aspect-video min-h-[200px] w-full border-0"
+                  src={`https://www.youtube-nocookie.com/embed/${lesson.videoId}`}
+                  title={lesson.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7b5d49]">
+                  <span>{lesson.duration}</span>
+
+                  <a
+                    href={`https://www.youtube.com/watch?v=${lesson.videoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-[#261d19]"
+                  >
+                    Watch on YouTube
+                  </a>
+                </div>
+
+                <p className="mt-6 text-sm leading-7 text-[#55473e]">
+                  {lesson.summary}
+                </p>
+
+                <div className="mt-6 border-t border-[#e1d9cc] pt-4">
+                  <p className="font-serif text-xl text-[#261d19]">
+                    {lesson.sanskrit}
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-[#e1d9cc] pt-4">
+                  <p className="text-xs font-medium uppercase text-[#827565]">
+                    Reflection
+                  </p>
+
+                  <p className="mt-2 font-serif text-lg italic leading-relaxed text-[#574739]">
+                    {lesson.reflection}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
