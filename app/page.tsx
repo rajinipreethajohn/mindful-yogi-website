@@ -116,7 +116,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
             <p className="text-xl font-semibold leading-8 text-[#6b4b36] sm:text-2xl">
-              January 2027 · Live online workshop
+              Breathe &amp; Rest · January 2027
             </p>
             <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
               Begin the year with intention.
@@ -132,31 +132,24 @@ export default function HomePage() {
             <div className="mt-6 max-w-2xl border-l-4 border-[#7b5d49] bg-[#f5efe2] p-5 text-lg leading-8 text-[#453329]">
               <p className="font-semibold">Thursday, 14 January 2027</p>
               <p>8:45–9:30 a.m. Malaysian time (MYT) · 45 minutes</p>
+              <p>Online via Zoom</p>
               <p className="mt-2">
-                Introductory price: <strong>RM30 per person</strong>
+                The introductory fee is <strong>RM30 per person</strong>.
               </p>
               <p className="text-base">
                 Pay after attending the session. No advance payment.
               </p>
             </div>
-            <p className="mt-7 font-medium">
-              Registration of interest will open soon.
-            </p>
-            <figure className="mx-auto mt-10 max-w-2xl">
-              <Image
-                src="/workshop-preview.png"
-                alt="Breathe & Rest workshop flyer featuring Preetha seated in meditation, with Pranayama and Yoga Nidra workshop information."
-                width={1199}
-                height={1312}
-                sizes="(max-width: 767px) calc(100vw - 40px), 672px"
-                className="h-auto w-full border border-[#d8c7b6] shadow-sm"
-              />
-              <figcaption className="mt-3 text-sm leading-6 text-[#56473d]">
-                Draft artwork preview — the flyer still shows 75 minutes. The
-                planned workshop is 45 minutes; the wording and event details
-                will be updated before sharing.
-              </figcaption>
-            </figure>
+            <div className="cta-group mt-7">
+              <a
+                href="https://forms.gle/UvBHKtbELVdMuCZr6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta-button cta-primary"
+              >
+                Register for the workshop
+              </a>
+            </div>
           </div>
         </section>
         <section
@@ -167,12 +160,11 @@ export default function HomePage() {
             Join Breathe &amp; Rest
           </p>
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
-            Register your interest.
+            After you register
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-[#56473d]">
-            The interest form will be available here soon. Workshop updates will
-            be shared through WhatsApp, with an optional email subscription for
-            future workshops.
+            Once your registration is confirmed, we’ll share the Zoom link via
+            WhatsApp one day before the workshop.
           </p>
         </section>
       </main>
