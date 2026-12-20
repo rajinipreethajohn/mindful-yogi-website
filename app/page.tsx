@@ -20,7 +20,7 @@ export default function HomePage() {
               <br />
               the <em>mat.</em>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-[#574739]">
+            <p className="mt-5 max-w-xl body-copy text-[#574739]">
               Rooted in Indian tradition, shaped by life across cultures. A
               gentle invitation to connect with movement, breath and yourself.
             </p>
@@ -43,13 +43,13 @@ export default function HomePage() {
           id="about"
           className="mx-auto max-w-6xl scroll-mt-6 border-t border-[#d8c7b6] px-5 py-14 sm:px-8 lg:px-10 lg:py-20"
         >
-          <p className="text-lg font-normal leading-7 text-[#7b5d49]">
+          <p className="text-sm font-normal leading-7 text-[#7b5d49] sm:text-[15px]">
             Meet Preetha
           </p>
           <h2 className="mt-4 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl">
             Rooted in India. Shaped by many cultures.
           </h2>
-          <div className="mt-5 max-w-2xl space-y-6 text-lg leading-8 text-[#56473d] font-serif">
+          <div className="mt-5 max-w-xl space-y-5 body-copy text-[#56473d] sm:space-y-6">
             <p>
               I&apos;m Rajini Preetha John — half Kannadiga, half Malayali, raised in
               India and now living in Malaysia. After many years in China and
@@ -74,16 +74,16 @@ export default function HomePage() {
             </p>
             <a
               href="https://klcityguide.it.com/"
-              className="cta-button cta-secondary gap-2"
+              className="cta-button cta-secondary gap-2 font-serif"
             >
               Visit KL City Guide <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <details className="mt-6 max-w-2xl border-y border-[#d8c7b6] py-4 text-[#56473d]">
-            <summary className="cursor-pointer py-2 text-lg font-normal font-serif">
+          <details className="mt-6 max-w-xl border-y border-[#d8c7b6] py-4 font-serif text-base leading-[1.85] text-[#56473d] sm:text-[17px]">
+            <summary className="cursor-pointer py-2 font-normal">
               A little more about my journey
             </summary>
-            <div className="mt-4 space-y-4 text-base leading-8 font-serif">
+            <div className="mt-4 body-copy space-y-5 sm:space-y-6">
               <p>
                 I grew up with Kannada, Malayalam and Hindi around me, and
                 Sanskrit woven through vocabulary, philosophy and everyday
@@ -115,7 +115,7 @@ export default function HomePage() {
           className="scroll-mt-6 border-y border-[#d8c7b6] bg-[#ede6d7]"
         >
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
-            <p className="text-xl font-semibold leading-8 text-[#6b4b36] sm:text-2xl">
+            <p className="text-sm font-semibold leading-7 text-[#6b4b36] sm:text-[15px]">
               Breathe &amp; Rest · January 2027
             </p>
             <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
@@ -134,19 +134,22 @@ export default function HomePage() {
             <p className="mt-4 font-serif text-2xl">
               Prāṇāyāma &amp; Yoga Nidrā
             </p>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-[#56473d]">
+            <p className="mt-5 max-w-2xl body-copy text-[#56473d]">
               Make space for a gentle pause. Join Preetha online for breath
               awareness and guided rest, with time to settle and turn your
               attention inward.
             </p>
-            <div className="mt-6 max-w-2xl border-l-4 border-[#7b5d49] bg-[#f5efe2] p-5 text-lg leading-8 text-[#453329]">
+            <div className="mt-6 max-w-2xl border-l-4 border-[#7b5d49] bg-[#f5efe2] p-5 body-copy text-[#453329]">
               <p className="font-semibold">Thursday, 14 January 2027</p>
-              <p>8:45–9:30 a.m. Malaysian time (MYT) · 45 minutes</p>
+              <p>
+                8:45–9:30 a.m. Malaysian time (MYT){" "}
+                <span className="whitespace-nowrap">· 45 minutes</span>
+              </p>
               <p>Online via Zoom</p>
               <p className="mt-2">
                 The introductory fee is <strong>RM30 per person</strong>.
               </p>
-              <p className="text-base">
+              <p>
                 Pay after attending the session. No advance payment.
               </p>
             </div>
@@ -166,44 +169,18 @@ export default function HomePage() {
           id="contact"
           className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14 sm:px-8 lg:px-10 lg:py-20"
         >
-          <p className="text-lg font-normal leading-7 text-[#7b5d49]">
+          <p className="text-sm font-normal leading-7 text-[#7b5d49] sm:text-[15px]">
             Join Breathe &amp; Rest
           </p>
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
             After you register
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-[#56473d]">
+          <p className="mt-5 max-w-2xl body-copy text-[#56473d]">
             Once your registration is confirmed, we’ll share the Zoom link via
             WhatsApp one day before the workshop.
           </p>
         </section>
       </main>
-      <footer className="border-t border-[#d8c7b6] px-5 pb-20 pt-8 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <p className="font-serif text-xl">Mindful Yogi</p>
-          <nav
-            aria-label="Footer"
-            className="my-4 flex flex-wrap gap-x-6 gap-y-3 text-sm"
-          >
-            <a href="#home" className="py-2">
-              Home
-            </a>
-            <a href="#about" className="py-2">
-              Meet Preetha
-            </a>
-            <a href="#workshop" className="py-2">
-              Workshop
-            </a>
-            <a href="#contact" className="py-2">
-              Contact
-            </a>
-          </nav>
-          <p className="max-w-3xl text-xs leading-6 text-[#5d473d]">
-            Mindful Yogi offers supportive wellbeing practices. They are not
-            medical treatment, diagnosis, or a substitute for professional care.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

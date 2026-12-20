@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --body-font: Arial, Helvetica, sans-serif;
   --background: #f7f3e9;
   --foreground: #2d241d;
   --cta-chestnut: #3d2e24;
@@ -28,7 +29,21 @@ body {
       transparent 1px 4px
     );
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--body-font);
+}
+
+.body-copy {
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: normal;
+}
+
+@media (min-width: 40rem) {
+  .body-copy {
+    font-size: 17px;
+  }
 }
 
 * {

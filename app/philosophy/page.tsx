@@ -81,7 +81,7 @@ export default function PhilosophyPage() {
             <h1 className="max-w-3xl font-serif text-5xl leading-[0.94] text-[#1d1714] sm:text-6xl lg:text-[5rem]">
               Philosophy as a living <em className="italic">library.</em>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#574739]">
+            <p className="body-copy mt-6 max-w-2xl text-[#574739]">
               Explore yoga philosophy with Preetha through video lessons that
               connect Sanskrit terms and yogic ideas to everyday life.
             </p>
@@ -103,7 +103,7 @@ export default function PhilosophyPage() {
               <p className="mt-4 max-w-sm font-serif text-3xl leading-snug text-[#2d241d] sm:text-4xl">
                 Term, meaning, <em>reflection.</em>
               </p>
-              <p className="mt-5 max-w-sm text-sm leading-6">
+              <p className="body-copy mt-5 max-w-sm">
                 Watch the video, read the summary and Sanskrit notes, and take
                 one question into your day.
               </p>
@@ -124,7 +124,7 @@ export default function PhilosophyPage() {
               <h2 className="font-serif text-4xl leading-tight text-[#221b18] sm:text-5xl">
                 A sequence for learning yoga beyond asana.
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#574739]">
+              <p className="body-copy mt-5 max-w-2xl text-[#574739]">
                 Start with the first lesson and reflect on how yoga can show up
                 in the moments you spend away from the mat.
               </p>
@@ -174,7 +174,7 @@ export default function PhilosophyPage() {
                   </a>
                 </div>
 
-                <p className="mt-6 text-sm leading-7 text-[#55473e]">
+                <p className="body-copy mt-6 text-[#55473e]">
                   {lesson.summary}
                 </p>
 

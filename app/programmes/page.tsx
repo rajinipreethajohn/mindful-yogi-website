@@ -109,7 +109,7 @@ export default function ProgrammesPage() {
             <h1 className="max-w-3xl font-serif text-5xl leading-[0.94] text-[#1d1714] sm:text-6xl lg:text-[5rem]">
               Choose a way to practise with <em className="italic">depth.</em>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#574739]">
+            <p className="body-copy mt-6 max-w-2xl text-[#574739]">
               A small set of considered offers for private yoga, beginner
               foundations, calm, and philosophy beyond the mat.
             </p>
@@ -145,7 +145,7 @@ export default function ProgrammesPage() {
               <p className="mt-4 max-w-sm font-serif text-3xl leading-snug text-[#2d241d] sm:text-4xl">
                 Movement, <em>breath,</em> and reflection.
               </p>
-              <p className="mt-5 max-w-sm text-sm leading-6">
+              <p className="body-copy mt-5 max-w-sm">
                 Guided with warmth, care, and space for your own pace.
               </p>
             </div>
@@ -172,7 +172,7 @@ export default function ProgrammesPage() {
               <h2 className="font-serif text-4xl leading-tight text-[#221b18] sm:text-5xl">
                 Four clear doorways into yoga.
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#574739]">
+              <p className="body-copy mt-5 max-w-2xl text-[#574739]">
                 Each offer is spacious, practical, and rooted in the connection
                 between philosophy and practice. No medical claims, no generic
                 drop-in menu.
@@ -200,13 +200,13 @@ export default function ProgrammesPage() {
                     <dt className="text-xs font-medium uppercase text-[#7d5a49]">
                       Who it is for
                     </dt>
-                    <dd className="mt-1">{offering.audience}</dd>
+                    <dd className="body-copy mt-1">{offering.audience}</dd>
                   </div>
                   <div>
                     <dt className="text-xs font-medium uppercase text-[#7d5a49]">
                       What happens
                     </dt>
-                    <dd className="mt-1">{offering.happens}</dd>
+                    <dd className="body-copy mt-1">{offering.happens}</dd>
                   </div>
                   <div className="grid gap-4 border-t border-[#e1d9cc] pt-5 sm:grid-cols-2">
                     <div>
@@ -246,7 +246,7 @@ export default function ProgrammesPage() {
             <h2 className="font-serif text-4xl leading-tight text-[#221b18] sm:text-5xl">
               A simple start, then a steady <em className="italic">rhythm.</em>
             </h2>
-            <ul className="mt-10 space-y-7">
+            <ul className="body-copy mt-10 space-y-7">
               {[
                 "Tell me what you are looking for and what kind of support feels useful.",
                 "We choose a session or package that suits your pace, schedule, and comfort.",
@@ -270,7 +270,7 @@ export default function ProgrammesPage() {
                 Supportive practice, held with{" "}
                 <em className="italic">clear boundaries.</em>
               </h2>
-              <p className="mt-5 text-lg leading-8 text-[#56473d]">
+              <p className="body-copy mt-5 text-[#56473d]">
                 These offerings support steadiness, movement, breath awareness,
                 and reflection. They are not medical treatment, diagnosis, or a
                 substitute for professional care.
@@ -299,7 +299,7 @@ export default function ProgrammesPage() {
           <h2 className="mt-4 font-serif text-4xl text-[#1f1714] sm:text-5xl">
             Wondering where to begin?
           </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-[#4f4037]">
+          <p className="body-copy mt-4 max-w-2xl text-[#4f4037]">
             Share what you are looking for, and we can find a considered next
             step together.
           </p>
@@ -319,47 +319,6 @@ export default function ProgrammesPage() {
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-[#d9c3aa] bg-[#f5efe8]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-[#4d3f37] sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-          <Link href="/" className="font-serif text-2xl text-[#221b18]">
-            Mindful Yogi
-          </Link>
-          <div className="flex flex-wrap gap-6">
-            <Link href="/#about" className="hover:text-[#7b4f38]">
-              About
-            </Link>
-            <a href="#offerings" className="hover:text-[#7b4f38]">
-              Work With Me
-            </a>
-            <Link href="/philosophy" className="hover:text-[#7b4f38]">
-              Philosophy
-            </Link>
-            <Link href="/practice" className="hover:text-[#7b4f38]">
-              Practice
-            </Link>
-            <Link href="/#products" className="hover:text-[#7b4f38]">
-              Cards
-            </Link>
-            <Link href="/#programmes" className="hover:text-[#7b4f38]">
-              Book
-            </Link>
-          </div>
-        </div>
-        <div className="border-t border-[#dcc5ad] bg-[#f2eadf]">
-          <div className="relative mx-auto max-w-6xl px-5 py-3 sm:px-8 lg:px-10">
-            <p className="max-w-5xl text-xs leading-6 text-[#5d473d]">
-              Mindful Yogi offers supportive wellbeing practices. They are not
-              medical treatment, diagnosis, or a substitute for professional
-              care.
-            </p>
-            <YogicMark
-              symbol="lotus"
-              className="pointer-events-none absolute right-6 top-1/2 hidden h-8 w-8 -translate-y-1/2 text-[#a87835]/60 sm:block lg:right-10"
-            />
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }
