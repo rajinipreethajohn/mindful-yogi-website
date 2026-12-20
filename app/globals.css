@@ -60,7 +60,9 @@ a {
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 160ms ease, color 160ms ease;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
   }
 
   .cta-primary {
@@ -107,7 +109,6 @@ a {
     }
   }
 }
-
 .font-serif {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
 }

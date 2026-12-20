@@ -49,9 +49,9 @@ export default function HomePage() {
           <h2 className="mt-4 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl">
             Rooted in India. Shaped by many cultures.
           </h2>
-          <div className="mt-5 max-w-2xl space-y-6 text-lg leading-8 text-[#56473d]">
+          <div className="mt-5 max-w-2xl space-y-6 text-lg leading-8 text-[#56473d] font-serif">
             <p>
-              I'm Rajini Preetha John — half Kannadiga, half Malayali, raised in
+              I&apos;m Rajini Preetha John — half Kannadiga, half Malayali, raised in
               India and now living in Malaysia. After many years in China and
               building a family with my German husband, I bring a personal,
               cross-cultural perspective to yoga.
@@ -80,10 +80,10 @@ export default function HomePage() {
             </a>
           </div>
           <details className="mt-6 max-w-2xl border-y border-[#d8c7b6] py-4 text-[#56473d]">
-            <summary className="cursor-pointer py-2 text-lg font-normal">
+            <summary className="cursor-pointer py-2 text-lg font-normal font-serif">
               A little more about my journey
             </summary>
-            <div className="mt-4 space-y-4 text-base leading-8">
+            <div className="mt-4 space-y-4 text-base leading-8 font-serif">
               <p>
                 I grew up with Kannada, Malayalam and Hindi around me, and
                 Sanskrit woven through vocabulary, philosophy and everyday
