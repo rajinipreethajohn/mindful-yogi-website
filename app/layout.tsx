@@ -1,6 +1,34 @@
 import type { Metadata } from "next";
+import {
+  Cormorant_Garamond,
+  Hanken_Grotesk,
+  Tiro_Devanagari_Sanskrit,
+} from "next/font/google";
 import Footer from "@/components/Footer";
 import "./globals.css";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Hanken_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const sanskrit = Tiro_Devanagari_Sanskrit({
+  subsets: ["devanagari", "latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-sanskrit",
+  display: "swap",
+});
 
 const socialDescription =
   "Rooted in ancient wisdom. Informed by modern science. Lived mindfully.";
@@ -36,24 +64,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${sanskrit.variable}`}
+    >
       <body>
         {children}
         <Footer />

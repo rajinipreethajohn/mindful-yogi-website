@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import YogicMark from "@/components/YogicMark";
-import HomeShellAccent from "@/components/HomeShellAccent";
+import PageHero from "@/components/PageHero";
 import SiteNav from "@/components/SiteNav";
-import styles from "../home.module.css";
+import { ENQUIRY_EMAIL, enquiryHref } from "@/components/site";
 
 export const metadata: Metadata = {
   title: "Work With Me | Mindful Yogi",
@@ -57,268 +56,172 @@ const offerings = [
   price: string;
 }>;
 
-const listMotifs = ["starfish", "spiral", "fan"] as const;
-
-function MotifBullet({ index, children }: { index: number; children: string }) {
-  const isLong = children.length > 58;
-
-  return (
-    <li className="flex items-start gap-3">
-      <span
-        aria-hidden="true"
-        className={`relative mt-1 shrink-0 ${isLong ? "h-5 w-5" : "h-4 w-4"}`}
-      >
-        <HomeShellAccent
-          kind={listMotifs[index % listMotifs.length]}
-          className="inset-0 h-full w-full [&_path]:stroke-[#ad9679] [&_path]:[stroke-opacity:0.8] [&_path]:[stroke-width:2]"
-        />
-      </span>
-      <span>{children}</span>
-    </li>
-  );
-}
-
-function SectionLabel({ children }: { children: string }) {
-  return (
-    <p className="text-xs font-medium uppercase text-[#827565]">{children}</p>
-  );
-}
+const steps = [
+  "Tell me what you are looking for and what kind of support feels useful.",
+  "We choose a session or package that suits your pace, schedule, and comfort.",
+  "You receive a calendar invite and a Google Meet link when online.",
+];
 
 export default function ProgrammesPage() {
   return (
-    <main
-      className={`${styles.paper} overflow-hidden bg-[#f5efe2] text-[#2d241d] antialiased [&_*]:tracking-normal`}
-    >
+    <div className="bg-[var(--page)] text-[var(--ink)]">
       <SiteNav active="work" />
-
-      <section className="relative mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 lg:px-10 lg:pb-28 lg:pt-20">
-        <div className="grid items-end gap-14 lg:grid-cols-[1fr_0.82fr]">
-          <div className="relative pt-40 sm:pt-48">
-            <Image
-              src="/tree.png"
-              alt=""
-              width={400}
-              height={400}
-              priority
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-4 -top-14 h-auto w-36 opacity-80 sm:-left-6 sm:w-44 lg:-top-28 lg:w-48"
-            />
-            <p className="mb-8 max-w-md text-xs font-medium uppercase text-[#7b5d49]">
-              Work with Preetha
-            </p>
-            <h1 className="max-w-3xl font-serif text-5xl leading-[0.94] text-[#1d1714] sm:text-6xl lg:text-[5rem]">
+      <main id="main">
+        <PageHero
+          eyebrow="Work with Preetha"
+          title={
+            <>
               Choose a way to practise with <em className="italic">depth.</em>
-            </h1>
-            <p className="body-copy mt-6 max-w-2xl text-[#574739]">
-              A small set of considered offers for private yoga, beginner
-              foundations, calm, and philosophy beyond the mat.
-            </p>
-            <div className="cta-group mt-8">
-              <a
-                href="#offerings"
-                className="cta-button cta-primary"
-              >
-                Explore Offerings
-              </a>
-              <Link
-                href="/#programmes"
-                className="cta-button cta-secondary"
-              >
-                Book a Session
-              </Link>
-            </div>
+            </>
+          }
+          image={{
+            src: "/poses/36Baddhakonasana.webp",
+            alt: "Preetha seated in Baddha Konasana, bound angle pose",
+            position: "50% 82%",
+          }}
+        >
+          <p>
+            A small set of considered offers for private yoga, beginner
+            foundations, calm, and philosophy beyond the mat.
+          </p>
+          <div className="cta-group pt-3">
+            <a href="#offerings" className="cta-button cta-primary">
+              Explore offerings
+            </a>
+            <a href={enquiryHref("Session enquiry")} className="cta-button cta-secondary">
+              Send an enquiry
+            </a>
           </div>
+        </PageHero>
 
-          <aside className="relative mx-auto w-full max-w-[28rem] aspect-[4/5] rounded-t-[48%] bg-[#e8e1d2] lg:mr-0">
-            <HomeShellAccent
-              kind="spiral"
-              className="left-5 top-[20%] h-10 w-10 rotate-[-18deg] opacity-55"
-            />
-            <HomeShellAccent
-              kind="fan"
-              className="bottom-5 right-6 h-10 w-10 rotate-[22deg] opacity-60"
-            />
-            <div className="absolute inset-x-0 bottom-0 px-8 pb-10 text-[#5b4d43] sm:px-12 sm:pb-14 lg:px-10">
-              <p className="text-[10px] font-medium uppercase text-[#7b5d49]">
-                Begin gently
-              </p>
-              <p className="mt-4 max-w-sm font-serif text-3xl leading-snug text-[#2d241d] sm:text-4xl">
-                Movement, <em>breath,</em> and reflection.
-              </p>
-              <p className="body-copy mt-5 max-w-sm">
-                Guided with warmth, care, and space for your own pace.
-              </p>
+        <section id="offerings" className="section bg-[var(--sand)]">
+          <div className="container-x">
+            <div className="grid gap-8 lg:grid-cols-[0.34fr_0.66fr]">
+              <p className="eyebrow">Work with me</p>
+              <div>
+                <h2 className="display-2">Four clear doorways into yoga.</h2>
+                <p className="body-copy mt-6 max-w-2xl text-[var(--body)]">
+                  Each offer is spacious, practical, and rooted in the connection
+                  between philosophy and practice. No medical claims, no generic
+                  drop-in menu.
+                </p>
+                <p className="mt-5 max-w-2xl border-l border-[var(--accent)] pl-4 text-[15px] leading-7 text-[var(--body)]">
+                  Pricing for these offers is still being confirmed. You are
+                  welcome to enquire in the meantime.
+                </p>
+              </div>
             </div>
-          </aside>
-        </div>
-      </section>
 
-      <section
-        id="offerings"
-        className="relative border-y border-[#ded6c8] bg-[#ede6d7] py-20 lg:py-28"
-      >
-        <HomeShellAccent
-          kind="fan"
-          className="-left-5 top-8 h-16 w-16 rotate-[24deg] opacity-75 sm:-left-7 sm:h-20 sm:w-20"
-        />
-        <HomeShellAccent
-          kind="starfish"
-          className="-right-3 bottom-10 h-16 w-16 rotate-[32deg] opacity-65 sm:right-8 sm:h-20 sm:w-20"
-        />
-        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[0.34fr_0.66fr]">
-            <SectionLabel>Work with me</SectionLabel>
-            <div>
-              <h2 className="font-serif text-4xl leading-tight text-[#221b18] sm:text-5xl">
-                Four clear doorways into yoga.
-              </h2>
-              <p className="body-copy mt-5 max-w-2xl text-[#574739]">
-                Each offer is spacious, practical, and rooted in the connection
-                between philosophy and practice. No medical claims, no generic
-                drop-in menu.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {offerings.map((offering) => (
-              <article
-                key={offering.name}
-                className="relative flex min-h-[31rem] flex-col border border-[#d9d0bf] bg-[#fcf9f1] p-6 sm:p-7"
-              >
-                <div className="relative mb-7 h-[15px]">
-                  <YogicMark
-                    symbol="mandala"
-                    className="pointer-events-none absolute -top-2 left-1/2 h-8 w-8 -translate-x-1/2 text-[#a58e73]/70"
-                  />
-                </div>
-                <h3 className="font-serif text-2xl leading-tight text-[#261d19] sm:text-3xl">
-                  {offering.name}
-                </h3>
-                <dl className="mt-5 space-y-5 text-sm leading-6 text-[#51443b]">
-                  <div>
-                    <dt className="text-xs font-medium uppercase text-[#7d5a49]">
-                      Who it is for
-                    </dt>
-                    <dd className="body-copy mt-1">{offering.audience}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium uppercase text-[#7d5a49]">
-                      What happens
-                    </dt>
-                    <dd className="body-copy mt-1">{offering.happens}</dd>
-                  </div>
-                  <div className="grid gap-4 border-t border-[#e1d9cc] pt-5 sm:grid-cols-2">
-                    <div>
-                      <dt className="text-xs font-medium uppercase text-[#7d5a49]">
-                        Duration
-                      </dt>
-                      <dd className="mt-1">{offering.duration}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-medium uppercase text-[#7d5a49]">
-                        Price
-                      </dt>
-                      <dd className="mt-1">{offering.price}</dd>
-                    </div>
-                  </div>
-                </dl>
-                <Link
-                  href="/#programmes"
-                  className="mt-auto border-t border-[#e1d9cc] pt-5 text-sm font-semibold text-[#6e4735] underline underline-offset-4 hover:text-[#2d241d]"
+            <ol className="mt-14 grid gap-6 md:grid-cols-2">
+              {offerings.map((offering, index) => (
+                <li
+                  key={offering.name}
+                  className="flex flex-col border border-[var(--line)] bg-[var(--card)] p-7 sm:p-9"
                 >
-                  Book this offer
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-        <HomeShellAccent
-          kind="spiral"
-          className="-left-8 bottom-6 h-20 w-20 rotate-[-28deg] opacity-75 sm:-left-10 sm:h-28 sm:w-28"
-        />
-        <div className="grid gap-10 lg:grid-cols-[0.34fr_0.66fr]">
-          <SectionLabel>How it works</SectionLabel>
-          <div>
-            <h2 className="font-serif text-4xl leading-tight text-[#221b18] sm:text-5xl">
-              A simple start, then a steady <em className="italic">rhythm.</em>
-            </h2>
-            <ul className="body-copy mt-10 space-y-7">
-              {[
-                "Tell me what you are looking for and what kind of support feels useful.",
-                "We choose a session or package that suits your pace, schedule, and comfort.",
-                "You receive a calendar invite and a Google Meet link when online.",
-              ].map((step, index) => (
-                <MotifBullet key={step} index={index}>
-                  {step}
-                </MotifBullet>
+                  <p className="eyebrow">{String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="display-3 mt-4">{offering.name}</h3>
+                  <dl className="mt-6 space-y-5 text-[15px] leading-7 text-[var(--body)]">
+                    <div>
+                      <dt className="eyebrow">Who it is for</dt>
+                      <dd className="mt-1.5">{offering.audience}</dd>
+                    </div>
+                    <div>
+                      <dt className="eyebrow">What happens</dt>
+                      <dd className="mt-1.5">{offering.happens}</dd>
+                    </div>
+                    <div className="grid gap-5 border-t border-[var(--line)] pt-6 sm:grid-cols-2">
+                      <div>
+                        <dt className="eyebrow">Duration</dt>
+                        <dd className="mt-1.5">{offering.duration}</dd>
+                      </div>
+                      <div>
+                        <dt className="eyebrow">Price</dt>
+                        <dd className="mt-1.5">{offering.price}</dd>
+                      </div>
+                    </div>
+                  </dl>
+                  <a
+                    href={enquiryHref(`Enquiry: ${offering.name}`)}
+                    className="text-link mt-auto self-start pt-6"
+                  >
+                    Enquire about this offer <span aria-hidden="true">→</span>
+                  </a>
+                </li>
               ))}
-            </ul>
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="border-y border-[#d8c7b6] bg-[#fbf6ee] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <section className="section">
+          <div className="container-x grid gap-10 lg:grid-cols-[0.34fr_0.66fr]">
+            <p className="eyebrow">How it works</p>
             <div>
-              <SectionLabel>Care note</SectionLabel>
-              <h2 className="mt-5 font-serif text-4xl leading-tight text-[#221b18] sm:text-5xl">
-                Supportive practice, held with{" "}
-                <em className="italic">clear boundaries.</em>
+              <h2 className="display-2">
+                A simple start, then a steady <em className="italic">rhythm.</em>
               </h2>
-              <p className="body-copy mt-5 text-[#56473d]">
+              <ol className="mt-12 grid gap-10 md:grid-cols-3">
+                {steps.map((step, index) => (
+                  <li key={step} className="border-t border-[var(--line)] pt-6">
+                    <p className="font-serif text-5xl text-[var(--accent)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <p className="body-copy mt-4 text-[var(--body)]">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className="grid bg-[var(--peach)] lg:grid-cols-2">
+          <div className="relative h-[min(70vh,460px)] lg:h-auto lg:min-h-[560px]">
+            <Image
+              src="/poses/26Parvathasana.webp"
+              alt="Preetha in Parvathasana, seated mountain pose"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: "50% 62%" }}
+            />
+          </div>
+          <div className="flex items-center">
+            <div className="max-w-[36rem] px-[clamp(1.25rem,6vw,5.5rem)] py-16 lg:py-24">
+              <p className="eyebrow">Care note</p>
+              <h2 className="display-2 mt-6">
+                Supportive practice, held with <em className="italic">clear boundaries.</em>
+              </h2>
+              <p className="body-copy mt-6 text-[var(--body)]">
                 These offerings support steadiness, movement, breath awareness,
                 and reflection. They are not medical treatment, diagnosis, or a
                 substitute for professional care.
               </p>
-            </div>
-            <div className="flex flex-col justify-center border-t border-[#ded6c8] py-10 lg:border-l lg:border-t-0 lg:pl-12">
-              <YogicMark
-                symbol="mandala"
-                className="mb-8 h-16 w-16 text-[#9b8d72]/35"
-              />
-              <p className="font-serif text-3xl italic leading-relaxed text-[#4f413b]">
+              <p className="mt-8 font-serif text-3xl italic leading-snug text-[var(--body)]">
                 Choose what feels steady, spacious, and possible for real life.
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="border-b border-[#ded6c8] bg-[#eae2d2]">
-        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-          <HomeShellAccent
-            kind="starfish"
-            className="bottom-3 right-2 h-14 w-14 rotate-[-22deg] sm:right-8 sm:h-16 sm:w-16"
-          />
-          <SectionLabel>Begin</SectionLabel>
-          <h2 className="mt-4 font-serif text-4xl text-[#1f1714] sm:text-5xl">
-            Wondering where to begin?
-          </h2>
-          <p className="body-copy mt-4 max-w-2xl text-[#4f4037]">
-            Share what you are looking for, and we can find a considered next
-            step together.
-          </p>
-          <div className="cta-group mt-8">
-            <a
-              href="mailto:hello@mindfulyogi.com"
-              className="cta-button cta-primary"
-            >
-              Send an Enquiry
-            </a>
-            <Link
-              href="/"
-              className="cta-button cta-secondary"
-            >
-              Return home
-            </Link>
+        <section id="enquire" className="section">
+          <div className="container-x max-w-3xl text-center">
+            <p className="eyebrow">Begin</p>
+            <h2 className="display-2 mt-6">Wondering where to begin?</h2>
+            <p className="body-copy mx-auto mt-6 max-w-2xl text-[var(--body)]">
+              Share what you are looking for, and we can find a considered next
+              step together.
+            </p>
+            <div className="cta-group mt-9 justify-center">
+              <a href={enquiryHref("Mindful Yogi enquiry")} className="cta-button cta-primary">
+                Send an enquiry
+              </a>
+              <Link href="/" className="cta-button cta-secondary">
+                Return home
+              </Link>
+            </div>
+            <p className="mt-6 text-[15px] text-[var(--muted)]">{ENQUIRY_EMAIL}</p>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   );
 }
