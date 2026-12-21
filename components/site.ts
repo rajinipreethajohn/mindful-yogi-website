@@ -6,7 +6,7 @@ export const WORKSHOP_FLYER = "/jan-2027-workshop.png";
 // The announcement bar hides itself once the session has finished.
 export const WORKSHOP_ENDS_AT = "2027-01-14T09:30:00+08:00";
 
-export const ENQUIRY_EMAIL = "hello@mindfulyogi.com";
+export const ENQUIRY_EMAIL = "hello.mindfulyogi@gmail.com";
 export const YOUTUBE_URL = "https://www.youtube.com/@MindfulYogiOfficial";
 export const KL_CITY_GUIDE_URL = "https://klcityguide.it.com/";
 
